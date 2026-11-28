@@ -87,6 +87,21 @@ Abstract scenarios showing how to apply patterns from this skill to neighbourhoo
 
 ---
 
+## Scenario G — Neighbourhood library branch
+
+**Brief claim:** "A renovated library with a reading room and weekly events will bring long-time residents and newcomers together."
+
+**Agent workflow:**
+
+1. Run [oldenburg-eight-test.md](../patterns/oldenburg-eight-test.md) on the entrance, informal seating and activity room separately — check access without a purchase or library card, regulars, and whether conversation is welcome rather than assuming the whole branch passes.
+2. Apply [ageing-social-health.md](../patterns/ageing-social-health.md) — map walking and transit access, seating along routes, and repeat visits for people who no longer drive.
+3. Run [programming-format-audit.md](../patterns/programming-format-audit.md) — compare a closed book club with drop-in, community-hosted storytime or shared games; check who can join and who actually returns.
+4. Check [feminist-third-place-audit.md](../patterns/feminist-third-place-audit.md) for accessible facilities, staff support, opening hours and the ability to linger or leave comfortably. Flag the austerity-closure anti-pattern if events are proposed in place of reliable staffed opening hours.
+
+**Likely outcome:** Protect staffed hours and free drop-in seating, separate conversational space from quiet study, and co-design recurring activities with local residents. Observe repeat visits and informal conversations across different times before claiming bridging social capital; a busy borrowing desk alone is not evidence of a third place.
+
+---
+
 ## Cross-pattern checklist
 
 | Stage | Load |
