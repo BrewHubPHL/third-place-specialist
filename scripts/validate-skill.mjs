@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Validates third-place-specialist SKILL.md frontmatter and required paths.
+ * Validates third-place-specialist SKILL.md frontmatter, required paths,
+ * and relative Markdown links.
  * Usage: node scripts/validate-skill.mjs
  */
-import { readFileSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -46,6 +47,46 @@ const REQUIRED_FILES = [
 ];
 
 const REQUIRED_FRONTMATTER_KEYS = ['name', 'description'];
+
+function markdownFiles(dir) {
+  const found = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === '.git') continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...markdownFiles(full));
+    else if (entry.name.endsWith('.md')) found.push(full);
+  }
+  return found;
+}
+
+function linkDestination(raw) {
+  let dest = raw.trim();
+  if (dest.startsWith('<') && dest.endsWith('>')) dest = dest.slice(1, -1).trim();
+  const space = dest.search(/\s/);
+  if (space !== -1) dest = dest.slice(0, space);
+  return dest;
+}
+
+function skipsLink(dest) {
+  return dest === '' || dest.startsWith('#') || /^[a-z][a-z0-9+.-]*:/i.test(dest);
+}
+
+function brokenRelativeLinks() {
+  const problems = [];
+  const linkRe = /\]\(([^)]*)\)/g;
+  for (const file of markdownFiles(root)) {
+    const text = readFileSync(file, 'utf8');
+    for (const match of text.matchAll(linkRe)) {
+      const dest = linkDestination(match[1]);
+      if (skipsLink(dest)) continue;
+      const filePart = dest.split('#')[0];
+      if (filePart === '') continue;
+      const target = resolve(dirname(file), filePart);
+      if (!existsSync(target)) problems.push(`${relative(root, file)}: ${dest}`);
+    }
+  }
+  return problems;
+}
 
 function parseFrontmatter(content) {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -101,6 +142,11 @@ if (!fm) {
 const skillLines = skillContent.split('\n').length;
 if (skillLines > 500) {
   console.warn(`WARN: SKILL.md is ${skillLines} lines — consider moving detail to patterns/`);
+}
+
+for (const problem of brokenRelativeLinks()) {
+  console.error(`BROKEN LINK: ${problem}`);
+  failed = true;
 }
 
 if (failed) {
