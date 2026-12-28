@@ -13,6 +13,18 @@ Evaluating any candidate third place—café, garden, station, library, park, di
 2. Count passes; Dolley's gardens used 8/8 as authentic third-place threshold.
 3. Identify weakest link (usually access, leveller, or conversation primacy).
 
+### Decision flow
+
+```mermaid
+flowchart TD
+A["Score all eight characteristics"] --> B["Count passes"]
+B --> C{"Conversation primary and neutral ground both pass?"}
+C -- No --> F["Does not meet the threshold: identify the weakest link"]
+C -- Yes --> D{"Score at least 6 of 8?"}
+D -- No --> F
+D -- Yes --> E["Meets the third-place threshold"]
+```
+
 ## Pass threshold
 
 Score ≥6 with **conversation** and **neutral ground** mandatory before calling it a third place.
